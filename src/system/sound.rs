@@ -31,13 +31,12 @@ pub fn sounds_dir() -> PathBuf {
     }
     #[cfg(target_os = "windows")]
     {
-        if let Some(p) = std::env::var_os("APPDATA")
+        let base = std::env::var_os("APPDATA")
             .or_else(|| std::env::var_os("LOCALAPPDATA"))
             .map(PathBuf::from)
             .filter(|p| !p.as_os_str().is_empty())
-        {
-            return p.join("zalux").join("sounds");
-        }
+            .unwrap_or_else(|| dirs_home().join("AppData").join("Roaming"));
+        base.join("zalux").join("sounds")
     }
     #[cfg(target_os = "macos")]
     {
