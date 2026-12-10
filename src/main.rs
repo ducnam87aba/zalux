@@ -70,9 +70,9 @@ fn open_main_window(
         WindowBounds::Windowed(bounds)
     };
     let initial_title = if logged_in && !me_name.is_empty() {
-        format!("Zalux - {me_name}")
+        format!("ABA Talk - {me_name}")
     } else {
-        "Zalux".to_string()
+        "ABA Talk".to_string()
     };
 
     let opts = WindowOptions {
@@ -343,7 +343,7 @@ fn main() {
     system::SystemManager::install(api::events_tx());
 
     let boot_win = system::startup_window_plan();
-    let app_icon = image::load_from_memory(include_bytes!("../assets/zalux.png"))
+    let app_icon = image::load_from_memory(include_bytes!("../assets/aba-talk.png"))
         .ok()
         .map(|im| Arc::new(im.to_rgba8()));
 

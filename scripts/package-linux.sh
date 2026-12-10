@@ -33,7 +33,7 @@ build_deb() {
     install -Dm755 "$BIN" "$stage/usr/bin/zalux-r"
     install -Dm644 packaging/linux/zalux-r.desktop "$stage/usr/share/applications/zalux-r.desktop"
     install -Dm644 packaging/linux/io.zalux.ZaluxR.metainfo.xml "$stage/usr/share/metainfo/io.zalux.ZaluxR.metainfo.xml"
-    install -Dm644 assets/zalux.png "$stage/usr/share/icons/hicolor/256x256/apps/zalux-r.png"
+    install -Dm644 assets/aba-talk.png "$stage/usr/share/icons/hicolor/256x256/apps/zalux-r.png"
     cat > "$stage/DEBIAN/control" <<EOF
 Package: zalux-r
 Version: ${VERSION}
@@ -77,7 +77,7 @@ Zalux Rush is a native GPU-accelerated Rust desktop client for Zalo built with G
 install -Dm755 "$BIN" %{buildroot}/usr/bin/zalux-r
 install -Dm644 "$ROOT_DIR/packaging/linux/zalux-r.desktop" %{buildroot}/usr/share/applications/zalux-r.desktop
 install -Dm644 "$ROOT_DIR/packaging/linux/io.zalux.ZaluxR.metainfo.xml" %{buildroot}/usr/share/metainfo/io.zalux.ZaluxR.metainfo.xml
-install -Dm644 "$ROOT_DIR/assets/zalux.png" %{buildroot}/usr/share/icons/hicolor/256x256/apps/zalux-r.png
+install -Dm644 "$ROOT_DIR/assets/aba-talk.png" %{buildroot}/usr/share/icons/hicolor/256x256/apps/zalux-r.png
 
 %files
 /usr/bin/zalux-r
@@ -105,8 +105,8 @@ build_appimage() {
   install -Dm644 packaging/linux/zalux-r.desktop "$appdir/zalux-r.desktop"
   install -Dm644 packaging/linux/zalux-r.desktop "$appdir/usr/share/applications/zalux-r.desktop"
   install -Dm644 packaging/linux/io.zalux.ZaluxR.metainfo.xml "$appdir/usr/share/metainfo/io.zalux.ZaluxR.metainfo.xml"
-  install -Dm644 assets/zalux.png "$appdir/zalux-r.png"
-  install -Dm644 assets/zalux.png "$appdir/usr/share/icons/hicolor/256x256/apps/zalux-r.png"
+  install -Dm644 assets/aba-talk.png "$appdir/zalux-r.png"
+  install -Dm644 assets/aba-talk.png "$appdir/usr/share/icons/hicolor/256x256/apps/zalux-r.png"
   cat > "$appdir/AppRun" <<'EOF'
 #!/usr/bin/env bash
 HERE="$(dirname "$(readlink -f "$0")")"

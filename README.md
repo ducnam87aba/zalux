@@ -3,7 +3,7 @@
 > **Ứng dụng nhắn tin & gọi điện máy tính viết thuần Rust trên GPUI.**  
 > Không Electron · Không WebView · Một tệp thực thi gọn nhẹ cho **Windows · macOS · Linux**.
 
-[**Trang giới thiệu**](https://todo-laterx.github.io/zalux-r/) · [**Tải về bản mới nhất**](https://github.com/todo-laterx/zalux-r/releases/latest) · [**Ghi chú phát hành**](https://github.com/todo-laterx/zalux-r/releases)
+[**Trang giới thiệu**](https://ducnam87aba.github.io/zalux/) · [**Tải về bản mới nhất**](https://github.com/ducnam87aba/zalux/releases/latest) · [**Ghi chú phát hành**](https://github.com/ducnam87aba/zalux/releases)
 
 Zalux được xây dựng từ gốc bằng **Rust** và **GPUI** (engine dựng giao diện GPU của Zed), biên dịch thẳng xuống API đồ họa gốc của từng hệ điều hành (**DirectX** trên Windows, **Metal** trên macOS, **Vulkan** trên Linux) để giữ giao diện mượt mà, đầy đủ tính năng làm việc hằng ngày mà không gánh thêm lớp trình duyệt nhúng cồng kềnh.
 
@@ -29,7 +29,7 @@ Zalux được xây dựng từ gốc bằng **Rust** và **GPUI** (engine dựn
 
 ## Tải về đa nền tảng
 
-Tải trực tiếp tại trang [**GitHub Releases**](https://github.com/todo-laterx/zalux-r/releases/latest) hoặc trên [**trang chủ Zalux**](https://todo-laterx.github.io/zalux-r/#download):
+Tải trực tiếp tại trang [**GitHub Releases**](https://github.com/ducnam87aba/zalux/releases/latest) hoặc trên [**trang chủ Zalux**](https://ducnam87aba.github.io/zalux/#download):
 
 | Hệ điều hành | Đồ họa GPU | Gói cài đặt | Tự động cập nhật |
 |---|---|---|---|

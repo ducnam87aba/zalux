@@ -1003,8 +1003,8 @@ impl SettingsModalView {
                 ),
                 t(
                     lang,
-                    "Vẫn bắn thông báo khi Zalux đang hiện phía trước",
-                    "Send alerts even when Zalux is in foreground",
+                    "Vẫn bắn thông báo khi ABA Talk đang hiện phía trước",
+                    "Send alerts even when ABA Talk is in foreground",
                 ),
                 cfg.notify_when_focused,
                 !cfg.notifications,
@@ -1315,8 +1315,8 @@ impl SettingsModalView {
                             .text_color(pal.text2)
                             .child(t(
                                 lang,
-                                "Các tuỳ chọn này chỉ áp dụng cho Zalux trên máy tính, không đổi cài đặt Zalo điện thoại.",
-                                "These shields apply locally inside Zalux on desktop without modifying your Zalo mobile settings.",
+                                "Các tuỳ chọn này chỉ áp dụng cho ABA Talk trên máy tính, không đổi cài đặt Zalo điện thoại.",
+                                "These shields apply locally inside ABA Talk on desktop without modifying your Zalo mobile settings.",
                             )),
                     ),
             )
@@ -2376,7 +2376,7 @@ impl SettingsModalView {
                                             .text_size(px(14.5))
                                             .font_weight(FontWeight::BOLD)
                                             .text_color(pal.text)
-                                            .child("Zalux"),
+                                            .child("ABA Talk"),
                                     )
                                     .child(pill_badge(
                                         cur_ver,
@@ -2491,8 +2491,8 @@ impl SettingsModalView {
                 ),
                 t(
                     lang,
-                    "Tự mở Zalux khi bạn đăng nhập máy tính",
-                    "Launch Zalux automatically when you sign in",
+                    "Tự mở ABA Talk khi bạn đăng nhập máy tính",
+                    "Launch ABA Talk automatically when you sign in",
                 ),
                 cfg.autostart,
                 false,
@@ -2513,7 +2513,7 @@ impl SettingsModalView {
                 t(
                     lang,
                     "Tắt tuỳ chọn này để bấm nút X thoát hẳn ứng dụng",
-                    "Turn off to quit Zalux completely when closing the window",
+                    "Turn off to quit ABA Talk completely when closing the window",
                 ),
                 cfg.minimize_to_tray,
                 false,
@@ -2617,7 +2617,7 @@ impl SettingsModalView {
                         });
                     })
                     .child(icon(IconKind::Logout, 13.0, pal.danger))
-                    .child(t(lang, "Thoát Zalux", "Quit Zalux")),
+                    .child(t(lang, "Thoát ABA Talk", "Quit ABA Talk")),
             );
 
         // Tầng 3: Footer gọn — hàng link (3) nằm trên dòng disclaimer (4)
@@ -2659,8 +2659,8 @@ impl SettingsModalView {
                     .text_center()
                     .child(t(
                         lang,
-                        "Zalux là dự án độc lập, không liên kết với VNG / Zalo.",
-                        "Zalux is an independent project, not affiliated with VNG / Zalo.",
+                        "ABA Talk là dự án độc lập, không liên kết với VNG / Zalo.",
+                        "ABA Talk is an independent project, not affiliated with VNG / Zalo.",
                     )),
             );
 
@@ -2799,7 +2799,7 @@ impl Render for SettingsModalView {
                             .text_size(px(15.5))
                             .font_weight(FontWeight::BOLD)
                             .text_color(pal.text)
-                            .child(t(lang, "Thiết lập Zalux", "Zalux Settings")),
+                            .child(t(lang, "Thiết lập ABA Talk", "ABA Talk Settings")),
                     ),
             )
             .child(

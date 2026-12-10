@@ -88,9 +88,9 @@ pub fn desktop_entry(exe: &str) -> String {
         "{MANAGED_MARKER} — ghi lại mỗi lần chạy; xoá file này để tắt.\n\
 [Desktop Entry]\n\
 Type=Application\n\
-Name=Zalux\n\
+Name=ABA Talk\n\
 GenericName=Zalo Client\n\
-Comment=Nhắn tin Zalo trên Linux (Zalux-R)\n\
+Comment=Nhắn tin Zalo trên Linux (ABA Talk)\n\
 Exec={}\n\
 Icon={APP_ID}\n\
 Terminal=false\n\
@@ -169,7 +169,7 @@ pub fn ensure_installed() {
             .ok()
             .map(|p| p.to_string_lossy().into_owned())
             .unwrap_or_else(|| APP_ID.to_string());
-        match install_into(&data_dir, &exe, include_bytes!("../../assets/zalux.png")) {
+        match install_into(&data_dir, &exe, include_bytes!("../../assets/aba-talk.png")) {
             Ok(()) => {
                 let (_, entry) = identity_paths(&data_dir);
                 info!("[shell] appicon: identity sẵn sàng ({})", entry.display());
@@ -235,7 +235,7 @@ mod tests {
     /// Appicon size: resize PNG nhúng đúng 256×256, PNG hợp lệ, không rỗng.
     #[test]
     fn icon_resizes_to_hicolor_size() {
-        let bytes = resize_png(include_bytes!("../../assets/zalux.png"), ICON_SIZE).unwrap();
+        let bytes = resize_png(include_bytes!("../../assets/aba-talk.png"), ICON_SIZE).unwrap();
         assert!(bytes.len() > 32);
         let img = image::load_from_memory(&bytes).unwrap();
         assert_eq!((img.width(), img.height()), (ICON_SIZE, ICON_SIZE));
@@ -264,7 +264,7 @@ mod tests {
     #[test]
     fn install_creates_both_files_idempotent() {
         let dir = temp_dir("fresh");
-        let png = include_bytes!("../../assets/zalux.png");
+        let png = include_bytes!("../../assets/aba-talk.png");
         install_into(&dir, "/bin/zalux-r", png).unwrap();
         let (icon, entry) = identity_paths(&dir);
         assert!(icon.exists());
@@ -294,7 +294,7 @@ mod tests {
         install_into(
             &dir,
             "/bin/zalux-r",
-            include_bytes!("../../assets/zalux.png"),
+            include_bytes!("../../assets/aba-talk.png"),
         )
         .unwrap();
         assert_eq!(
@@ -314,7 +314,7 @@ mod tests {
         install_into(
             &dir,
             "/bin/zalux-r",
-            include_bytes!("../../assets/zalux.png"),
+            include_bytes!("../../assets/aba-talk.png"),
         )
         .unwrap();
         assert_eq!(std::fs::read(&icon).unwrap(), b"user icon bytes");

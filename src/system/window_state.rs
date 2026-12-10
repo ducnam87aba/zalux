@@ -402,6 +402,7 @@ static SETTINGS: std::sync::OnceLock<std::sync::Mutex<ShellSettings>> = std::syn
 fn settings_mutex() -> &'static std::sync::Mutex<ShellSettings> {
     SETTINGS.get_or_init(|| {
         let dir = shell_data_dir();
+        #[allow(unused_mut)]
         let mut st = load_shell_settings(&dir);
         #[cfg(target_os = "linux")]
         {
@@ -457,7 +458,7 @@ pub fn sync_autostart(enabled: bool) {
         .and_then(|p| p.to_str().map(str::to_string))
         .unwrap_or_else(|| "zalux-r".to_string());
     let content = format!(
-        "[Desktop Entry]\nType=Application\nName=Zalux\nComment=Zalo Desktop Client\nExec=\"{exe}\"\nTerminal=false\nCategories=Network;InstantMessaging;\nX-GNOME-Autostart-enabled=true\n"
+        "[Desktop Entry]\nType=Application\nName=ABA Talk\nComment=Zalo Desktop Client\nExec=\"{exe}\"\nTerminal=false\nCategories=Network;InstantMessaging;\nX-GNOME-Autostart-enabled=true\n"
     );
     if fs::create_dir_all(&dir).is_ok() {
         let _ = fs::write(&path, content);
@@ -472,7 +473,7 @@ fn query_windows_autostart_enabled() -> Option<bool> {
     const RUN_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
     let status = std::process::Command::new("reg")
         .creation_flags(CREATE_NO_WINDOW)
-        .args(["query", RUN_KEY, "/v", "Zalux"])
+        .args(["query", RUN_KEY, "/v", "ABA Talk"])
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
@@ -499,9 +500,9 @@ pub fn sync_autostart(enabled: bool) {
             return;
         };
         let quoted = format!("\"{}\"", exe.to_string_lossy());
-        cmd.args(["add", RUN_KEY, "/v", "Zalux", "/t", "REG_SZ", "/d", &quoted, "/f"]);
+        cmd.args(["add", RUN_KEY, "/v", "ABA Talk", "/t", "REG_SZ", "/d", &quoted, "/f"]);
     } else {
-        cmd.args(["delete", RUN_KEY, "/v", "Zalux", "/f"]);
+        cmd.args(["delete", RUN_KEY, "/v", "ABA Talk", "/f"]);
     }
     let _ = cmd.status();
 }

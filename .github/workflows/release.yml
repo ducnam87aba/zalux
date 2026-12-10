@@ -154,7 +154,7 @@ jobs:
           try {
             Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, "$env:USERPROFILE\.cargo" -ErrorAction SilentlyContinue
           } catch {}
-      - name: Build release binary (with embedded zalux.ico)
+      - name: Build release binary (with embedded aba-talk.ico)
         shell: pwsh
         env:
           CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 16
@@ -176,8 +176,8 @@ jobs:
           $version = $versionLine.Matches[0].Groups[1].Value
           New-Item -ItemType Directory -Force -Path dist/zalux-r-windows-x64 | Out-Null
           Copy-Item target/release/zalux-r.exe dist/zalux-r-windows-x64/zalux-r.exe
-          Copy-Item assets/zalux.ico dist/zalux-r-windows-x64/zalux.ico
-          Copy-Item assets/zalux.png dist/zalux-r-windows-x64/zalux.png
+          Copy-Item assets/aba-talk.ico dist/zalux-r-windows-x64/aba-talk.ico
+          Copy-Item assets/aba-talk.png dist/zalux-r-windows-x64/aba-talk.png
           Compress-Archive -Path dist/zalux-r-windows-x64/* -DestinationPath dist/zalux-r-windows-x64.zip -Force
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$version" "packaging\windows\zalux.iss"
       - uses: actions/upload-artifact@v4
@@ -212,15 +212,15 @@ jobs:
           mkdir -p dist/Zalux.app/Contents/{MacOS,Resources,Frameworks}
           BIN="dist/Zalux.app/Contents/MacOS/zalux-r"
           cp "target/aarch64-apple-darwin/release/zalux-r" "$BIN"
-          cp assets/zalux.png dist/Zalux.app/Contents/Resources/zalux.png
+          cp assets/aba-talk.png dist/Zalux.app/Contents/Resources/aba-talk.png
 
-          # Build multi-resolution Apple .icns icon from assets/zalux.png
+          # Build multi-resolution Apple .icns icon from assets/aba-talk.png
           ICONSET="dist/Zalux.iconset"
           mkdir -p "$ICONSET"
           for sz in 16 32 128 256 512; do
-            sips -z $sz $sz assets/zalux.png --out "$ICONSET/icon_${sz}x${sz}.png" >/dev/null
+            sips -z $sz $sz assets/aba-talk.png --out "$ICONSET/icon_${sz}x${sz}.png" >/dev/null
             sz2=$((sz * 2))
-            sips -z $sz2 $sz2 assets/zalux.png --out "$ICONSET/icon_${sz}x${sz}@2x.png" >/dev/null
+            sips -z $sz2 $sz2 assets/aba-talk.png --out "$ICONSET/icon_${sz}x${sz}@2x.png" >/dev/null
           done
           iconutil -c icns "$ICONSET" -o dist/Zalux.app/Contents/Resources/Zalux.icns
           rm -rf "$ICONSET"
@@ -295,14 +295,14 @@ jobs:
           mkdir -p dist/Zalux.app/Contents/{MacOS,Resources,Frameworks}
           BIN="dist/Zalux.app/Contents/MacOS/zalux-r"
           cp "target/x86_64-apple-darwin/release/zalux-r" "$BIN"
-          cp assets/zalux.png dist/Zalux.app/Contents/Resources/zalux.png
+          cp assets/aba-talk.png dist/Zalux.app/Contents/Resources/aba-talk.png
 
           ICONSET="dist/Zalux.iconset"
           mkdir -p "$ICONSET"
           for sz in 16 32 128 256 512; do
-            sips -z $sz $sz assets/zalux.png --out "$ICONSET/icon_${sz}x${sz}.png" >/dev/null
+            sips -z $sz $sz assets/aba-talk.png --out "$ICONSET/icon_${sz}x${sz}.png" >/dev/null
             sz2=$((sz * 2))
-            sips -z $sz2 $sz2 assets/zalux.png --out "$ICONSET/icon_${sz}x${sz}@2x.png" >/dev/null
+            sips -z $sz2 $sz2 assets/aba-talk.png --out "$ICONSET/icon_${sz}x${sz}@2x.png" >/dev/null
           done
           iconutil -c icns "$ICONSET" -o dist/Zalux.app/Contents/Resources/Zalux.icns
           rm -rf "$ICONSET"

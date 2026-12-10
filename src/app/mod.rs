@@ -14,6 +14,7 @@ pub mod video_player;
 
 use std::future::Future;
 use std::path::Path;
+#[allow(unused_imports)]
 use std::sync::atomic::{AtomicI64, Ordering};
 use std::sync::{Mutex, OnceLock};
 
@@ -137,7 +138,7 @@ pub fn copy_to_clipboard(text: &str) -> bool {
 /// Trên Linux ưu tiên `wl-copy --type image/png` (Wayland) / `xclip -t image/png` (X11) vì giữ
 /// quyền sở hữu clipboard ngay cả sau khi trả về; fallback `arboard` giữ kết nối sống trong process.
 pub fn copy_image_to_clipboard(
-    png_bytes: &[u8],
+    #[cfg_attr(not(target_os = "linux"), allow(unused_variables))] png_bytes: &[u8],
     width: usize,
     height: usize,
     rgba: Vec<u8>,

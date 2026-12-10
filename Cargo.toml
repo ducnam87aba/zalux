@@ -7,12 +7,12 @@ members = [
 
 [package]
 name = "zalux-r"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "Zalux Rush - native desktop client for Zalo"
 license = "GPL-3.0-only"
 authors = ["Zalux Contributors"]
-repository = "https://github.com/todo-laterx/zalux-r"
+repository = "https://github.com/ducnam87aba/zalux"
 
 [dependencies]
 mimalloc = { version = "0.1", default-features = false }
@@ -81,7 +81,7 @@ assets = [
     ["target/release/zalux-r", "usr/bin/zalux-r", "755"],
     ["packaging/linux/zalux-r.desktop", "usr/share/applications/zalux-r.desktop", "644"],
     ["packaging/linux/io.zalux.ZaluxR.metainfo.xml", "usr/share/metainfo/io.zalux.ZaluxR.metainfo.xml", "644"],
-    ["assets/zalux.png", "usr/share/icons/hicolor/256x256/apps/zalux-r.png", "644"],
+    ["assets/aba-talk.png", "usr/share/icons/hicolor/256x256/apps/zalux-r.png", "644"],
 ]
 
 [package.metadata.generate-rpm]
@@ -89,7 +89,7 @@ assets = [
     { source = "target/release/zalux-r", dest = "/usr/bin/zalux-r", mode = "755" },
     { source = "packaging/linux/zalux-r.desktop", dest = "/usr/share/applications/zalux-r.desktop", mode = "644" },
     { source = "packaging/linux/io.zalux.ZaluxR.metainfo.xml", dest = "/usr/share/metainfo/io.zalux.ZaluxR.metainfo.xml", mode = "644" },
-    { source = "assets/zalux.png", dest = "/usr/share/icons/hicolor/256x256/apps/zalux-r.png", mode = "644" },
+    { source = "assets/aba-talk.png", dest = "/usr/share/icons/hicolor/256x256/apps/zalux-r.png", mode = "644" },
 ]
 
 [package.metadata.generate-rpm.requires]

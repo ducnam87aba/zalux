@@ -8,25 +8,25 @@
 
 [Setup]
 AppId={{8E94C33A-6D82-4B79-9F45-3B19D4E8A710}
-AppName=Zalux
+AppName=ABA Talk
 AppVersion={#MyAppVersion}
-AppVerName=Zalux {#MyAppVersion}
+AppVerName=ABA Talk {#MyAppVersion}
 AppPublisher=Zalux Contributors
-AppPublisherURL=https://github.com/todo-laterx/zalux-r
-AppSupportURL=https://github.com/todo-laterx/zalux-r/issues
-AppUpdatesURL=https://github.com/todo-laterx/zalux-r/releases
-DefaultDirName={autopf}\Zalux
-DefaultGroupName=Zalux
+AppPublisherURL=https://github.com/ducnam87aba/zalux
+AppSupportURL=https://github.com/ducnam87aba/zalux/issues
+AppUpdatesURL=https://github.com/ducnam87aba/zalux/releases
+DefaultDirName={autopf}\ABA Talk
+DefaultGroupName=ABA Talk
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\..\dist
-OutputBaseFilename=Zalux-Setup-x64
-SetupIconFile=..\..\assets\zalux.ico
+OutputBaseFilename=ABA-Talk-Setup-x64
+SetupIconFile=..\..\assets\aba-talk.ico
 UninstallDisplayIcon={app}\zalux-r.exe
-UninstallDisplayName=Zalux
+UninstallDisplayName=ABA Talk
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -40,12 +40,12 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "..\..\target\release\zalux-r.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\..\assets\zalux.ico"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\..\assets\zalux.png"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\assets\aba-talk.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\assets\aba-talk.png"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Zalux"; Filename: "{app}\zalux-r.exe"; IconFilename: "{app}\zalux.ico"
-Name: "{autodesktop}\Zalux"; Filename: "{app}\zalux-r.exe"; IconFilename: "{app}\zalux.ico"; Tasks: desktopicon
+Name: "{autoprograms}\ABA Talk"; Filename: "{app}\zalux-r.exe"; IconFilename: "{app}\aba-talk.ico"
+Name: "{autodesktop}\ABA Talk"; Filename: "{app}\zalux-r.exe"; IconFilename: "{app}\aba-talk.ico"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\zalux-r.exe"; Description: "{cm:LaunchProgram,Zalux}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\zalux-r.exe"; Description: "{cm:LaunchProgram,ABA Talk}"; Flags: nowait postinstall skipifsilent

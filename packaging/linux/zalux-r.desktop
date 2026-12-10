@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Zalux
+Name=ABA Talk
 GenericName=Zalo Messaging Client
 Comment=Lightweight native Rust desktop client for Zalo
 Exec=zalux-r %U
